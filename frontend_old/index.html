@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio RN Barber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configurações da Identidade Visual */
+        :root {
+            --metal-light: #e2e8f0;
+            --metal-dark: #475569;
+        }
+
+        /* TRUQUE DO EFEITO METÁLICO NAS LETRAS */
+        .text-metal {
+            background: linear-gradient(to bottom right, #ffffff 0%, #9ca3af 50%, #4b5563 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Fallback para navegadores antigos */
+            color: #9ca3af;
+        }
+
+        /* Versão metálica mais escura para leitura em fundo branco */
+        .text-metal-dark {
+            background: linear-gradient(to right, #374151 0%, #6b7280 50%, #374151 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body {
+            /* Fundo geral um pouco mais escuro para destacar o app */
+            background-color: #1a1a1a; 
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md bg-white shadow-[0_0_20px_rgba(192,192,192,0.3)] rounded-xl overflow-hidden min-h-screen sm:min-h-[600px] flex flex-col">
+        
+        <div class="bg-black py-6 px-4 flex justify-center items-center border-b-4 border-zinc-800 relative overflow-hidden shadow-xl z-10">
+            
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-700/30 via-black to-black pointer-events-none"></div>
+
+            <div class="relative z-20 flex items-center gap-4">
+
+                <img src="assets/logo.jpg" 
+                     alt="Studio RN" 
+                     class="h-20 w-20 object-contain rounded-full border-2 border-zinc-600/50 shadow-[0_0_15px_rgba(200,200,200,0.15)]">
+
+                <div class="text-center">
+                    <h1 class="text-2xl font-bold tracking-wider text-metal drop-shadow-md whitespace-nowrap">Studio RN Barber</h1>
+                    <p class="text-[10px] tracking-[0.3em] text-gray-400 mt-1 uppercase">ELEGÂNCIA & PRECISÃO</p>
+                </div>
+
+            </div>
+            
+        </div>
+
+        <div class="flex-1 p-8 flex flex-col justify-center bg-gray-50">
+            <h2 class="text-3xl font-extrabold text-center mb-2 text-metal-dark uppercase">Identifique-se</h2>
+            
+            <p class="text-center text-gray-500 mb-8 text-sm font-medium">
+                Para que o barbeiro saiba quem é você. E possa entrar em contato se necessário.
+            </p>
+
+            <form class="space-y-5">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="text-gray-600 font-bold group-focus-within:text-black">🇧🇷 +55</span>
+                    </div>
+                    <input id="input-telefone" type="tel" class="block w-full pl-20 pr-3 py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-500 bg-gray-50 font-bold text-gray-700 transition-colors" placeholder="Seu celular">
+                </div>
+
+                <input id="input-nome" type="text" class="block w-full px-4 py-4 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-500 bg-gray-50 font-bold text-gray-700 transition-colors" placeholder="Seu nome">
+
+                <div class="block w-full mt-8">
+                    <button id="btn-continuar" type="button" onclick="fazerLogin()" class="w-full bg-black py-4 rounded-lg shadow-lg hover:bg-gray-900 transition duration-300 border border-gray-600 group relative overflow-hidden">
+                        <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                        <span class="text-metal font-bold text-lg tracking-wider">CONTINUAR ▼</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="bg-black p-4 border-t border-gray-800">
+            <div class="flex justify-center items-center gap-8">
+                
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Orlando+do+Rêgo+Luna+51" target="_blank" class="group flex flex-col items-center gap-1 cursor-pointer">
+                    <div class="p-2 rounded-full border border-gray-700 bg-zinc-900 group-hover:border-blue-500 group-hover:text-blue-500 text-gray-400 transition-all duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] text-gray-600 group-hover:text-gray-300 transition-colors uppercase tracking-widest">Localização</span>
+                </a>
+
+                <a href="https://wa.link/nekjnc" target="_blank" class="group flex flex-col items-center gap-1 cursor-pointer">
+                    <div class="p-2 rounded-full border border-gray-700 bg-zinc-900 group-hover:border-green-500 group-hover:text-green-500 text-gray-400 transition-all duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.015-1.04 2.479 0 1.463 1.065 2.876 1.213 3.075.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.086 1.757-.719 2.005-1.414.247-.695.247-1.287.173-1.412z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] text-gray-600 group-hover:text-gray-300 transition-colors uppercase tracking-widest">WhatsApp</span>
+                </a>
+
+                <a href="https://www.instagram.com/studiornbarber?igsh=dHc0NWdqaHVtaGt1" target="_blank" class="group flex flex-col items-center gap-1 cursor-pointer">
+                    <div class="p-2 rounded-full border border-gray-700 bg-zinc-900 group-hover:border-pink-500 group-hover:text-pink-500 text-gray-400 transition-all duration-300 shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] text-gray-600 group-hover:text-gray-300 transition-colors uppercase tracking-widest">Instagram</span>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+<script>
+        async function fazerLogin() {
+            const telefone = document.getElementById('input-telefone').value;
+            const nome = document.getElementById('input-nome').value;
+            const btn = document.getElementById('btn-continuar');
+
+            if (!telefone || !nome) {
+                alert("Por favor, preencha seu nome e celular.");
+                return;
+            }
+
+            btn.innerText = "ENTRANDO...";
+            btn.disabled = true;
+
+            try {
+                // Conecta com o Python
+                const response = await fetch('http://127.0.0.1:5000/api/identificacao', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome: nome, telefone: telefone })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Salva e muda de tela
+                    localStorage.setItem('cliente_id', data.cliente_id);
+                    localStorage.setItem('cliente_nome', nome);
+                    window.location.href = 'servicos.html';
+                } else {
+                    alert("Erro ao entrar.");
+                    btn.innerText = "CONTINUAR ▼";
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                alert("Erro: O servidor Python parece desligado.");
+                btn.innerText = "CONTINUAR ▼";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

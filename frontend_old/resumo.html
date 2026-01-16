@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar - Studio RN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --metal-light: #e2e8f0; --metal-dark: #475569; }
+        .text-metal {
+            background: linear-gradient(to bottom right, #ffffff 0%, #9ca3af 50%, #4b5563 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #9ca3af;
+        }
+        body { background-color: #1a1a1a; font-family: sans-serif; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md bg-zinc-900 shadow-[0_0_30px_rgba(0,0,0,0.5)] rounded-xl overflow-hidden min-h-screen sm:min-h-[700px] flex flex-col relative border border-gray-800">
+        
+        <div class="bg-black p-6 flex items-center justify-between border-b border-zinc-800">
+            <a href="calendario.html" class="text-gray-400 hover:text-white transition text-sm">❮ Voltar</a>
+            <h2 class="text-xl font-bold tracking-wider text-metal uppercase">Resumo</h2>
+            <div class="w-8"></div>
+        </div>
+
+        <div class="p-6 flex-1 overflow-y-auto">
+            
+            <div class="bg-gradient-to-br from-zinc-800 to-black p-6 rounded-lg border border-zinc-700 text-center mb-6 shadow-lg">
+                <p class="text-gray-400 text-xs uppercase tracking-widest mb-1">Data Agendada</p>
+                <h3 id="resumo-data" class="text-2xl font-bold text-white mb-1">--/--/----</h3>
+                <p id="resumo-hora" class="text-xl text-metal font-bold">--:--</p>
+            </div>
+
+            <div class="mb-6">
+                <h4 class="text-gray-500 text-sm uppercase tracking-widest mb-3 border-b border-gray-800 pb-2">Serviços Escolhidos</h4>
+                <ul id="lista-servicos" class="space-y-2 text-gray-300">
+                    </ul>
+            </div>
+
+            <div class="mb-6">
+                <label class="text-gray-500 text-sm uppercase tracking-widest mb-2 block">Observações (Opcional)</label>
+                <textarea id="input-obs" rows="3" 
+                    class="w-full bg-zinc-800 border border-zinc-700 rounded-lg p-3 text-white focus:outline-none focus:border-gray-500 text-sm"
+                    placeholder="Ex: Não gosto de conversar muito, prefiro a barba mais baixa, etc..."></textarea>
+            </div>
+
+            <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                <span class="text-gray-400 font-bold">Total a Pagar</span>
+                <span id="resumo-total" class="text-2xl font-bold text-green-500">R$ 0,00</span>
+            </div>
+
+        </div>
+
+        <div class="p-6 bg-black border-t border-zinc-800">
+            <button onclick="confirmarAgendamento()" id="btn-confirmar" class="w-full bg-white text-black font-bold py-4 rounded-lg hover:bg-gray-200 transition duration-300 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                CONFIRMAR AGENDAMENTO ✔
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. CONFIGURAÇÃO ---
+        // Seu número real para teste (sem traços, apenas números)
+        const TELEFONE_BARBEIRO = "5583988435507"; 
+
+        // --- 2. RECUPERA DADOS SALVOS ---
+        const nomeCliente = localStorage.getItem('cliente_nome') || localStorage.getItem('nomeUsuario') || "Cliente";
+        const data = localStorage.getItem('agendamento_data'); 
+        const hora = localStorage.getItem('agendamento_hora'); 
+        const servicos = JSON.parse(localStorage.getItem('servicos_escolhidos') || '[]');
+        const total = localStorage.getItem('valor_total');
+
+        // --- 3. PREENCHE A TELA ---
+        const dataFormatada = data ? data.split('-').reverse().join('/') : "--/--/----";
+        
+        document.getElementById('resumo-data').innerText = dataFormatada;
+        document.getElementById('resumo-hora').innerText = hora || "--:--";
+        
+        const valorFormatado = total ? parseFloat(total).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : "R$ 0,00";
+        document.getElementById('resumo-total').innerText = valorFormatado;
+
+        const lista = document.getElementById('lista-servicos');
+        servicos.forEach(s => {
+            const li = document.createElement('li');
+            li.className = "flex items-center gap-2";
+            // \u25CF é o código para a bolinha preta
+            li.innerHTML = `<span class="text-metal">\u25CF</span> ${s}`;
+            lista.appendChild(li);
+        });
+
+        // --- 4. FUNÇÃO DE ENVIAR WHATSAPP ---
+        function confirmarAgendamento() {
+            const obs = document.getElementById('input-obs').value;
+            const btn = document.getElementById('btn-confirmar');
+
+            btn.innerText = "ABRINDO WHATSAPP...";
+            btn.disabled = true;
+
+            const servicosTexto = servicos.join(', ');
+
+            // MENSAGEM COM CÓDIGOS DE EMOJI (Para não quebrar nunca)
+            // \uD83D\uDCC5 = Calendário
+            // \uD83D\uDC64 = Bonequinho
+            // \u23F0 = Relógio
+            // \u2702\uFE0F = Tesoura
+            // \uD83D\uDCB0 = Saco de dinheiro
+            // \uD83D\uDCDD = Papel e caneta
+            
+            let mensagemRaw = 
+                `*\uD83D\uDCC5 NOVO AGENDAMENTO CONFIRMADO!*\n` +
+                `--------------------------------\n` +
+                `\uD83D\uDC64 *Cliente:* ${nomeCliente}\n` +
+                `\uD83D\uDCC5 *Data:* ${dataFormatada}\n` +
+                `\u23F0 *Horário:* ${hora}\n` +
+                `\u2702\uFE0F *Serviços:* ${servicosTexto}\n` +
+                `\uD83D\uDCB0 *Valor:* ${valorFormatado}\n` +
+                `\uD83D\uDCDD *Obs:* ${obs || 'Nenhuma'}\n` +
+                `--------------------------------`;
+
+            // Codifica a mensagem para URL
+            const textoCodificado = encodeURIComponent(mensagemRaw);
+            
+            // Cria o link direto
+            const linkWhatsapp = `https://wa.me/${TELEFONE_BARBEIRO}?text=${textoCodificado}`;
+
+            // Abre o WhatsApp
+            window.open(linkWhatsapp, '_blank');
+
+            // Redireciona para o início
+            setTimeout(() => {
+                localStorage.removeItem('agendamento_data');
+                localStorage.removeItem('agendamento_hora');
+                localStorage.removeItem('servicos_escolhidos');
+                localStorage.removeItem('valor_total');
+                
+                window.location.href = "index.html"; 
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

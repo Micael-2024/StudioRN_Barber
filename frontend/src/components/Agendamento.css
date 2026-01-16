@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Configurações Globais (Idêntico ao servicos.html) --- */
+:root {
+  --metal-light: #e2e8f0;
+  --metal-dark: #475569;
+}
+
+body {
+  background-color: #1a1a1a; /* Fundo escuro do HTML original */
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* --- Barra de Rolagem Personalizada (Extraída do servicos.html) --- */
+/* Isso garante que a lista de serviços tenha aquela barra fina e cinza */
+::-webkit-scrollbar { 
+    width: 6px; 
+}
+::-webkit-scrollbar-track { 
+    background: #1a1a1a; 
+}
+::-webkit-scrollbar-thumb { 
+    background: #4b5563; 
+    border-radius: 4px; 
+}
+
+/* --- Efeito Metálico (Extraído do servicos.html) --- */
+.text-metal {
+  background: linear-gradient(to bottom right, #ffffff 0%, #9ca3af 50%, #4b5563 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #9ca3af; /* Cor de segurança caso o gradiente falhe */
+}
+
+/* Variação mais escura (Mantida para títulos se necessário) */
+.text-metal-dark {
+  background: linear-gradient(to right, #374151 0%, #6b7280 50%, #374151 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- Animações --- */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+/* Container Principal (Ajuste para centralizar o app na tela) */
+.app-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 10px;
+}

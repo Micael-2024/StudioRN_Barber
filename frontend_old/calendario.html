@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar - Studio RN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --metal-light: #e2e8f0; --metal-dark: #475569; }
+        .text-metal {
+            background: linear-gradient(to bottom right, #ffffff 0%, #9ca3af 50%, #4b5563 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #9ca3af;
+        }
+        body { background-color: #1a1a1a; font-family: sans-serif; }
+        
+        /* Estilo do Input de Data Dark Mode */
+        input[type="date"] {
+            color-scheme: dark;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md bg-zinc-900 shadow-[0_0_20px_rgba(192,192,192,0.2)] rounded-xl overflow-hidden min-h-screen sm:min-h-[700px] flex flex-col relative border border-gray-800">
+        
+        <div class="bg-black p-6 flex items-center justify-between border-b border-gray-700">
+            <a href="servicos.html" class="text-gray-400 hover:text-white transition text-sm">❮ Voltar</a>
+            <h2 class="text-xl font-bold tracking-wider text-metal uppercase">Data & Hora</h2>
+            <div class="w-8"></div>
+        </div>
+
+        <div class="p-6 flex-1 overflow-y-auto">
+            
+            <label class="text-gray-400 text-sm uppercase tracking-widest mb-2 block">Escolha o dia:</label>
+            <input type="date" id="input-data" onchange="buscarHorarios()" 
+                   class="w-full p-4 bg-zinc-800 border border-zinc-600 rounded-lg text-white font-bold text-lg focus:outline-none focus:border-gray-400 mb-8">
+
+            <label class="text-gray-400 text-sm uppercase tracking-widest mb-4 block">Horários Disponíveis:</label>
+            
+            <div id="grid-horarios" class="grid grid-cols-4 gap-3">
+                <p class="text-gray-600 col-span-4 text-center text-sm">Selecione uma data acima.</p>
+            </div>
+
+        </div>
+
+        <div class="p-6 bg-black border-t border-gray-800">
+            <button id="btn-finalizar" onclick="irParaResumo()" disabled class="w-full bg-zinc-800 text-gray-500 font-bold py-4 rounded-lg cursor-not-allowed transition duration-300">
+                SELECIONE UM HORÁRIO
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let horarioSelecionado = null;
+
+        // Define a data mínima como "Hoje"
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('input-data').value = hoje;
+        document.getElementById('input-data').min = hoje;
+
+        // Busca horários ao carregar ou mudar data
+        async function buscarHorarios() {
+            const data = document.getElementById('input-data').value;
+            const grid = document.getElementById('grid-horarios');
+            
+            grid.innerHTML = '<p class="text-gray-500 col-span-4 text-center animate-pulse">Consultando agenda...</p>';
+
+            try {
+                const response = await fetch(`http://127.0.0.1:5000/api/horarios?data=${data}`);
+                const horarios = await response.json();
+
+                grid.innerHTML = ''; // Limpa
+
+                horarios.forEach(h => {
+                    const btn = document.createElement('button');
+                    btn.innerText = h.hora;
+                    
+                    if (h.status === 'ocupado') {
+                        // Estilo Bloqueado
+                        btn.className = "bg-red-900/30 text-red-700 border border-red-900/50 py-3 rounded text-sm font-bold cursor-not-allowed opacity-50";
+                        btn.disabled = true;
+                        btn.title = "Horário Indisponível";
+                    } else {
+                        // Estilo Disponível (Metálico)
+                        btn.className = "bg-zinc-800 text-gray-300 border border-zinc-600 py-3 rounded text-sm font-bold hover:bg-gray-700 hover:border-gray-400 hover:text-white transition focus:ring-2 focus:ring-gray-400";
+                        btn.onclick = () => selecionarHorario(btn, h.hora);
+                    }
+                    grid.appendChild(btn);
+                });
+
+            } catch (error) {
+                console.error(error);
+                grid.innerHTML = '<p class="text-red-500 col-span-4 text-center">Erro de conexão.</p>';
+            }
+        }
+
+        function selecionarHorario(elemento, hora) {
+            // Remove seleção anterior
+            document.querySelectorAll('#grid-horarios button').forEach(b => {
+                if(!b.disabled) b.className = "bg-zinc-800 text-gray-300 border border-zinc-600 py-3 rounded text-sm font-bold hover:bg-gray-700 hover:border-gray-400 transition";
+            });
+
+            // Marca o novo
+            elemento.className = "bg-gray-200 text-black border-2 border-white py-3 rounded text-sm font-bold shadow-[0_0_15px_rgba(255,255,255,0.4)] transform scale-105";
+            
+            horarioSelecionado = hora;
+            
+            // Ativa o botão continuar
+            const btnFinal = document.getElementById('btn-finalizar');
+            btnFinal.innerText = "REVISAR E AGENDAR ➤";
+            btnFinal.disabled = false;
+            btnFinal.classList.remove('bg-zinc-800', 'text-gray-500', 'cursor-not-allowed');
+            btnFinal.classList.add('bg-white', 'text-black', 'hover:bg-gray-200');
+        }
+
+        function irParaResumo() {
+            const data = document.getElementById('input-data').value;
+            // Salva para usar na última tela
+            localStorage.setItem('agendamento_data', data);
+            localStorage.setItem('agendamento_hora', horarioSelecionado);
+            
+            window.location.href = 'resumo.html'; // Próxima tela
+        }
+
+        // Carrega horários de hoje ao abrir
+        buscarHorarios();
+    </script>
+</body>
+</html>
